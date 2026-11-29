@@ -15,10 +15,18 @@ function Inicio() {
       });
   }, [navigate]);
 
+  const cerrarSesion = () => {
+    logout();
+    navigate('/login');
+  };
+
   return (
     <div style={{ textAlign: 'center', marginTop: '80px' }}>
       <h1>Página privada</h1>
       <p>Respuesta del backend: {mensaje}</p>
+      <button onClick={cerrarSesion} style={{ padding: '10px 20px', cursor: 'pointer' }}>
+        Cerrar sesión
+      </button>
     </div>
   );
 }
