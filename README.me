@@ -1,0 +1,33 @@
+# Laboratorio 15: Seguridad con JWT
+
+Aplicación con backend en Django REST Framework y frontend en React. El backend entrega un token JWT al iniciar sesión y el frontend lo usa para acceder a una página privada.
+
+## Estructura
+- `backend/`: proyecto Django con la app `api` (rutas `publico`, `privado` y `token`).
+- `frontend/`: aplicación React con inicio de sesión, ruta protegida y cierre de sesión.
+
+## Cómo ejecutar el backend
+```
+cd backend
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+```
+Queda en `http://127.0.0.1:8000/`. Si usas otro puerto, cambia `API_URL` en `frontend/src/services/auth.js`.
+
+## Cómo ejecutar el frontend
+```
+cd frontend
+npm install
+npm run dev
+```
+Se abre en `http://localhost:5173/login`. Inicia sesión con el usuario creado en el backend.
+
+## Funcionamiento
+- `POST /api/token/` devuelve los tokens `access` y `refresh`.
+- `GET /api/publico` es de acceso libre.
+- `GET /api/privado` exige el token en el encabezado `Authorization: Bearer`.
+- Al cerrar sesión el token se elimina del navegador y la página privada vuelve a bloquearse.
