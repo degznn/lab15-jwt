@@ -1,0 +1,45 @@
+const API_URL = 'http://127.0.0.1:8000/api';
+const TOKEN_KEY = 'token';
+const REFRESH_KEY = 'refresh';
+
+export async function login(username, password) {
+  const respuesta = await fetch(`${API_URL}/token/`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username, password }),
+  });
+
+  if (!respuesta.ok) {
+    throw new Error('Usuario o contraseña incorrectos');
+  }
+
+  const data = await respuesta.json();
+  localStorage.setItem(TOKEN_KEY, data.access);
+  localStorage.setItem(REFRESH_KEY, data.refresh);
+  return data;
+}
+
+export function logout() {
+  localStorage.removeItem(TOKEN_KEY);
+  localStorage.removeItem(REFRESH_KEY);
+}
+
+export function getToken() {
+  return localStorage.getItem(TOKEN_KEY);
+}
+
+export function estaAutenticado() {
+  return getToken() !== null;
+}
+
+export async function obtenerPrivado() {
+  const respuesta = await fetch(`${API_URL}/privado`, {
+    headers: { Authorization: `Bearer ${getToken()}` },
+  });
+
+  if (!respuesta.ok) {
+    throw new Error('No se pudo acceder a la ruta privada');
+  }
+
+  return respuesta.json();
+}
